@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Question</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8cfd6;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 360px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.15s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    #yes {
+      background: #22c55e;
+      color: white;
+    }
+
+    #no {
+      position: absolute;
+      background: #ddd;
+      color: #333;
+    }
+
+    .note {
+      font-size: 14px;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    .yay {
+      display: none;
+      font-size: 32px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .meme {
+      display: none;
+      margin-top: 15px;
+      width: 100%;
+    }
+
+    .meme img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    /* Floating confetti emojis */
+    .confetti {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      user-select: none;
+      animation: float 3s linear forwards;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Will u go out with me? 😄✨</h2>
+
+    <button id="yes">Yes 😆🎉</button>
+    <button id="no">No 🙈</button>
+
+    <!-- Small note under buttons -->
+    <div class="note">(the “No” button is a bit shy 😳)</div>
+
+    <!-- YAAAY text -->
+    <div class="yay" id="yay">YAAAY!!! 🎉🥳🌟</div>
+
+    <!-- Confetti GIF -->
+    <div class="meme" id="meme">
+      <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="confetti celebration">
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.querySelector(".card");
+    const yay = document.getElementById("yay");
+    const meme = document.getElementById("meme");
+    const note = document.querySelector(".note");
+
+    const confettiEmojis = ["🎉","🥳","✨","💖","🌟","🎈"];
+
+    function moveNo() {
+      const cardRect = card.getBoundingClientRect();
+      const x = Math.random() * (cardRect.width - noBtn.offsetWidth);
+      const y = Math.random() * (cardRect.height - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function spawnConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.fontSize = (16 + Math.random() * 24) + "px";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+
+    // NO button dodges
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("mousemove", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    // YES button click behavior
+    yesBtn.addEventListener("click", () => {
+      yesBtn.remove();
+      noBtn.remove();
+      note.remove();
+      yay.style.display = "block";
+      meme.style.display = "block";
+
+      // Spawn lots of floating confetti emojis
+      for (let i = 0; i < 50; i++) {
+        setTimeout(spawnConfetti, i * 100);
+      }
+    });
+  </script>
+
+</body>
+</html>
